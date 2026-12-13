@@ -71,10 +71,6 @@ for ch in "fptgs":
     for w in ways.values():
         if kind(w.get("tags", {})) == ch and w["nodes"][0] == w["nodes"][-1]:
             fill(pts(w), ch, only=True)
-for e in d:                                  # track multipolygon: fill the outer ring
-    if e["type"] == "relation" and e.get("tags", {}).get("leisure") == "track":
-        for m in e["members"]:
-            if m["role"] == "outer" and m["ref"] in ways: fill(pts(ways[m["ref"]]), "t", only=True)
 for w in ways.values():
     t = w.get("tags", {}); h = t.get("highway")
     if h in ("service", "residential", "tertiary", "unclassified"): line(pts(w), "r")
