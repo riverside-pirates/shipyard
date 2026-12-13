@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipyard Idea Incubator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Idea Incubator</h1>
+  <p>Ideas the crew wants to chart before they become bounties.</p>
+  <a class="btn" href="https://github.com/riverside-pirates/shipyard/issues/new?template=improvement-idea.yml">Submit an idea</a>
+</header>
+<main>
+  <form id="controls" role="search" onsubmit="return false">
+    <label>Search <input id="q" type="search" placeholder="Title or text"></label>
+    <label>Status <select id="status"><option value="">All</option></select></label>
+    <label>Difficulty <select id="difficulty"><option value="">All</option></select></label>
+  </form>
+  <p id="msg" role="status" aria-live="polite">Loading ideas…</p>
+  <ul id="list"></ul>
+</main>
+<footer><p id="meta"></p><p>Ideas are public GitHub issues. Don't put names or contact info in one.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

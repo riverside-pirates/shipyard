@@ -1,0 +1,17 @@
+:root{--fg:#1b1f24;--bg:#f6f8fa;--card:#fff;--accent:#0b5cad;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:60rem;margin:0 auto;padding:1rem}
+h1{margin:.2em 0}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:.4rem;text-decoration:none;font-weight:600}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f90;outline-offset:2px}
+#controls{display:flex;flex-wrap:wrap;gap:.75rem}
+#controls label{display:flex;flex-direction:column;font-weight:600;flex:1 1 10rem}
+input,select{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.3rem}
+#list{list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1rem}
+.card h2{font-size:1.1rem;margin:0 0 .5rem}
+.card h3{font-size:.85rem;text-transform:uppercase;margin:.75rem 0 .1rem;color:#57606a}
+.card p{margin:0;white-space:pre-line}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:1rem;padding:0 .6rem;margin:0 .3rem .3rem 0}
+footer{color:#57606a;font-size:.9rem}
