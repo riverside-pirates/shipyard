@@ -83,12 +83,13 @@ function draw() {
   v.drawImage(frame, 0, 0, view.width, view.height);
 }
 
-function fit() {                                                                       // whole device pixels per logical pixel
-  const dpr = devicePixelRatio || 1;
-  const wide = Math.min($("wrap").parentElement.clientWidth - 40, 660), tall = innerHeight * 0.9 * land.width / land.height;
-  const s = Math.max(1, Math.min(Math.floor(wide * dpr / land.width), Math.round(tall * dpr / land.width)));  // never wider than the page
+function fit() {                                                                       // the whole map fits the window, so the start is on screen
+  const dpr = devicePixelRatio || 1, ratio = land.width / land.height;
+  const wide = Math.min($("wrap").parentElement.clientWidth - 40, 660), tall = (innerHeight - $("wrap").offsetTop - 44) * ratio;
+  const css = Math.min(wide, Math.max(tall, 260));
+  const s = Math.max(1, Math.round(css * dpr / land.width));                           // nearest whole scale; CSS does the last few percent
   view.width = land.width * s; view.height = land.height * s;
-  view.style.width = view.width / dpr + "px"; view.style.height = view.height / dpr + "px";
+  view.style.width = css + "px"; view.style.height = css / ratio + "px";
   draw();
 }
 
@@ -114,7 +115,7 @@ function show() {
   for (const o of m.nodes) {
     const k = here(o).length;
     buttons[o.id].setAttribute("aria-label", `${o.name}: ${k ? k + (k === 1 ? " idea" : " ideas") : "no ideas yet"}`);
-    buttons[o.id].toggleAttribute("aria-current", o.id === cur);
+    o.id === cur ? buttons[o.id].setAttribute("aria-current", "true") : buttons[o.id].removeAttribute("aria-current");
   }
 }
 

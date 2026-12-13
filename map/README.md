@@ -26,4 +26,4 @@ The build stops with a message if a link names a missing stop, a stop is off the
 
 ## Sources
 
-Map data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright): a small extract from the OSM API, trimmed to campus features. Stop positions and the pond were checked against NC OneMap orthoimagery (public); no imagery is stored here. Stop names other than the stadium are placeholders until the teacher names them.
+Map data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright): a small extract from the OSM API, trimmed to campus features. Stops and the pond were placed by eye from NC OneMap orthoimagery (public); no imagery is stored here. Stop names other than the stadium are placeholders until the teacher names them.
