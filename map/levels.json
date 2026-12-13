@@ -3,11 +3,12 @@
   "nodes": [
     {"id": "gate",     "name": "Front Gate",          "at": [44, 137]},
     {"id": "southlot", "name": "South Lot",           "at": [60, 100]},
-    {"id": "busloop",  "name": "Bus Loop",            "at": [48, 72], "label": "meta"},
+    {"id": "circle",   "name": "Front Circle",        "at": [48, 72], "label": "meta"},
     {"id": "block",    "name": "Main Block",          "at": [39, 57], "label": "feature"},
-    {"id": "wingc",    "name": "Wing C",              "at": [36, 45]},
-    {"id": "wingb",    "name": "Wing B",              "at": [36, 37], "label": "docs"},
-    {"id": "winga",    "name": "Wing A",              "at": [33, 29]},
+    {"id": "south",    "name": "South Wing",          "at": [36, 45]},
+    {"id": "middle",   "name": "Middle Wing",         "at": [36, 37], "label": "docs"},
+    {"id": "north",    "name": "North Wing",          "at": [33, 29]},
+    {"id": "thall",    "name": "T Hall",              "at": [22, 29]},
     {"id": "tennis",   "name": "Tennis Courts",       "at": [14, 45]},
     {"id": "field",    "name": "North Field",         "at": [35, 14]},
     {"id": "pond",     "name": "The Pond",            "at": [20, 8],  "label": "bug"},
@@ -17,9 +18,9 @@
     {"id": "softball", "name": "Softball Field",      "at": [35, 122]}
   ],
   "links": [
-    ["gate", "southlot"], ["southlot", "busloop"], ["busloop", "block"], ["block", "wingc"],
-    ["wingc", "wingb"], ["wingb", "winga"], ["winga", "field"], ["field", "pond"],
-    ["wingc", "tennis"], ["busloop", "painted"], ["painted", "stadium"],
+    ["gate", "southlot"], ["southlot", "circle"], ["circle", "block"], ["block", "south"],
+    ["south", "middle"], ["middle", "north"], ["north", "thall"], ["north", "field"], ["field", "pond"],
+    ["south", "tennis"], ["circle", "painted"], ["painted", "stadium"],
     ["southlot", "baseball"], ["baseball", "softball"], ["softball", "gate"]
   ],
   "water": [[16, 7, 3, 3.5]]
