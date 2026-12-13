@@ -108,7 +108,6 @@ def build(issues, labels):
     status = [l["name"] for l in labels["status"]]
     ideas = sorted((to_idea(i, difficulty, status) for i in issues), key=lambda x: x["number"])
     return {
-        "schema": 1,
         "repo": REPO,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_issue_count": len(issues),

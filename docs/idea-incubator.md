@@ -8,7 +8,7 @@ Issues (label: idea) -> Actions: scripts/feed.py -> site/ideas.json -> GitHub Pa
 
 - `site/` the page (plain HTML/CSS/JS, relative paths only, so it works under `/shipyard/`).
 - `scripts/feed.py` fetches open issues labelled `idea` (paginated, retried on 429/5xx), writes `site/ideas.json`. `ideas.json` is gitignored; it is built on every run and deployed, never committed.
-- `scripts/validate.py` checks the feed shape, that no identity fields appear, and that the page's links are relative and exist.
+- `scripts/validate.py` checks the feed shape and that the page's links are relative and exist.
 - `.github/workflows/pages.yml` runs on issue events, weekdays on a schedule, pushes to `main`, and manually. Pull requests run tests and a dry-run build only.
 
 ## Submit an idea
