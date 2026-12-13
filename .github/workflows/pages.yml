@@ -1,0 +1,51 @@
+name: Idea Incubator
+
+on:
+  issues:
+    types: [opened, edited, deleted, closed, reopened, labeled, unlabeled, transferred]
+  schedule:
+    - cron: "17 9 * * 1-5"   # weekday safety net if an issue event is missed
+  push:
+    branches: [main]
+    paths: [site/**, scripts/**, labels.json, .github/workflows/pages.yml]
+  pull_request:
+    paths: [site/**, scripts/**, tests/**, labels.json, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -I -m unittest discover -s tests
+      - name: Generate feed from live issues
+        run: python scripts/feed.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # read-only; only used inside Actions
+      - run: python scripts/validate.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'   # PRs only test + dry-run; no deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

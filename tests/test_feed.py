@@ -1,0 +1,51 @@
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import feed, validate
+
+LABELS = {"difficulty": [{"name": "easy"}, {"name": "hard"}], "status": [{"name": "available"}]}
+SEEDED = """- **Pitched by:** a student and Mr. B
+- **Problem:** I need to know what's due.
+- **Twist from Mr. B:** Pull dates from course repos. Ask @octocat or a@b.com.
+- **Start small:** One page.
+
+_From the brainstorm._"""
+FORM = "### What to improve\n\nthe thing\n\n### Why it matters\n\nbecause\n\n### Proposed approach\n\n_No response_"
+
+
+class T(unittest.TestCase):
+    def test_seeded(self):
+        p = feed.parse_body(SEEDED)
+        self.assertEqual(p["problem"], "I need to know what's due.")
+        self.assertEqual(p["next"], "One page.")
+        self.assertNotIn("octocat", p["idea"]); self.assertNotIn("a@b.com", p["idea"])
+        self.assertNotIn("Pitched", str(p)); self.assertNotIn("a student and", str(p))
+
+    def test_form(self):
+        p = feed.parse_body(FORM)
+        self.assertEqual(p, {"idea": "the thing", "problem": "because"})
+
+    def test_malformed(self):
+        for b in (None, "", "garbage \x00 ###", "- **Problem:**"):
+            self.assertIsInstance(feed.parse_body(b), dict)
+
+    def test_issue_and_feed(self):
+        issue = {"number": 3, "title": "Idea: Dock", "html_url": "https://github.com/o/r/issues/3", "state": "open",
+                 "labels": [{"name": "idea"}, {"name": "hard"}], "body": SEEDED,
+                 "user": {"login": "secret"}, "assignees": [{"login": "x"}]}
+        f = feed.build([issue], LABELS)
+        self.assertEqual(f["ideas"][0]["title"], "Dock")
+        self.assertEqual(f["ideas"][0]["difficulty"], "hard")
+        self.assertIsNone(f["ideas"][0]["status"])
+        self.assertNotIn("secret", str(f))
+        f["repo"] = "o/r"
+        self.assertEqual(validate.check_feed(f), [])
+        del f["ideas"][0]["url"]
+        self.assertTrue(validate.check_feed(f))
+
+    def test_links(self):
+        self.assertTrue(validate.check_links('<a href="/abs.css">'))
+        self.assertEqual(validate.check_links('<a href="#x"><a href="https://github.com/x">'), [])
+
+
+unittest.main() if __name__ == "__main__" else None

@@ -1,0 +1,41 @@
+"""Validate site/ideas.json shape and that site/index.html only uses relative paths that exist."""
+import json, re, sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+
+
+def check_feed(feed):
+    errs = []
+    for k in ("repo", "generated_at", "source_issue_count", "filters", "ideas"):
+        if k not in feed:
+            errs.append(f"missing {k}")
+    for i in feed.get("ideas", []):
+        for k in ("number", "title", "url", "state", "labels"):
+            if k not in i:
+                errs.append(f"idea {i.get('number')}: missing {k}")
+        if not str(i.get("url", "")).startswith(f"https://github.com/{feed.get('repo')}/issues/"):
+            errs.append(f"idea {i.get('number')}: bad url")
+    return errs
+
+
+def check_links(html):
+    errs = []
+    for ref in re.findall(r'(?:href|src)="([^"]+)"', html):
+        if re.match(r"(https://|#|mailto:)", ref):
+            continue
+        if ref.startswith("/") or "://" in ref:
+            errs.append(f"not base-aware: {ref}")
+        elif not (SITE / ref.split("?")[0].split("#")[0]).exists():
+            errs.append(f"missing file: {ref}")
+    return errs
+
+
+if __name__ == "__main__":
+    errs = check_links((SITE / "index.html").read_text())
+    try:
+        errs += check_feed(json.loads((SITE / "ideas.json").read_text()))
+    except (OSError, ValueError) as e:
+        errs.append(f"feed unreadable: {e}")
+    print("\n".join(errs) or "ok")
+    sys.exit(1 if errs else 0)
