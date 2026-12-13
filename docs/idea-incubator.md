@@ -11,6 +11,9 @@ Issues (label: idea) -> Actions: scripts/feed.py -> site/ideas.json -> GitHub Pa
 - `scripts/validate.py` checks the feed shape and that the page's links are relative and exist.
 - `.github/workflows/pages.yml` runs on issue events, weekdays on a schedule, pushes to `main`, and manually. Pull requests run tests and a dry-run build only.
 
+## Map view
+`site/overworld.html` shows the same ideas on a map of campus. Each stop is a place; a stop with a `label` holds the ideas that carry that label, and ideas that match no stop land at the Front Gate. The level design is `map/levels.json`; see `map/README.md`. `site/overworld.json` is built on every run, like the feed, and never committed.
+
 ## Submit an idea
 Use the **Submit an idea** button, or New issue > Improvement Idea. The form adds the `idea` label. The page shows What to improve as the idea, Why it matters as the problem, and Proposed approach as next steps.
 
@@ -26,6 +29,7 @@ Difficulty and status filters come from `labels.json` (`difficulty` and `status`
 ```
 python -m unittest discover -s tests
 python scripts/feed.py          # optional: set GITHUB_TOKEN to avoid rate limits
+python map/build_map.py
 python scripts/validate.py
 python -m http.server -d site 8000
 ```

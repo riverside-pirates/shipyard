@@ -7,9 +7,9 @@ on:
     - cron: "17 9 * * 1-5"   # weekday safety net if an issue event is missed
   push:
     branches: [main]
-    paths: [site/**, scripts/**, labels.json, .github/workflows/pages.yml]
+    paths: [site/**, scripts/**, map/**, labels.json, .github/workflows/pages.yml]
   pull_request:
-    paths: [site/**, scripts/**, tests/**, labels.json, .github/workflows/pages.yml]
+    paths: [site/**, scripts/**, map/**, tests/**, labels.json, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,8 @@ jobs:
         run: python scripts/feed.py
         env:
           GITHUB_TOKEN: ${{ github.token }}   # read-only; only used inside Actions
+      - name: Build the campus map (fails if map/levels.json is broken)
+        run: python map/build_map.py
       - run: python scripts/validate.py
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,12 +1,29 @@
-# RHS campus tilemap
+# Campus map
 
-`campus.json` is a 5 m tile grid of Riverside High School (Durham, NC), generated from `osm-rhs.json`. North is up. Each row is a string; the legend maps characters to terrain. `buildings` lists campus buildings as `b01`... (largest first) with their tile and footprint area.
+The map view (`site/overworld.html`) is the RHS campus drawn as a game overworld. Three files make it:
+
+- `osm-rhs.json`: campus footprints from OpenStreetMap (buildings, fields, courts, lots, roads, walkways). Don't edit.
+- `levels.json`: the level design. Edit this.
+- `build_map.py`: turns both into `site/overworld.json` (5 m tiles, north up) and routes a trail along roads and walkways for every link.
+
+## Edit the level design
 
 ```
-python map/build_map.py                 # rebuild campus.json from osm-rhs.json
-python -m http.server -d map 8000       # then open http://localhost:8000
+python map/build_map.py
+python -m http.server -d site 8000      # then open http://localhost:8000/overworld.html?edit
 ```
 
-Source: OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright), fetched from the OSM API for a small bounding box. Buildings are unnamed in OSM, so `b01`... are just IDs; naming them (gym, library, CS lab...) is the next design step. Aerial photos were not used (licensing); OSM footprints are traced from imagery by volunteers.
+With `?edit` on the address, click anywhere on the map to read that tile's `[x, y]`.
 
-Known rough spots: the running track isn't filled, the grid is footprints not interiors, and OSM may lag recent construction.
+In `levels.json`:
+
+- `nodes`: one per stop. `at` is its tile. `name` is what students see. `label` is optional: a stop with a label holds every idea carrying that GitHub label. It must be a label in `labels.json`, or the build fails.
+- `links`: pairs of stop ids joined by a trail. Arrow keys follow links, so a stop needs at least one.
+- `start`: where the pirate begins. Ideas that match no stop's label show up here.
+- `water`: ponds OpenStreetMap lacks, as `[x, y, x-radius, y-radius]` in tiles.
+
+The build stops with a message if a link names a missing stop, a stop is off the map, or a stop can't be reached from `start`.
+
+## Sources
+
+Map data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright): a small extract from the OSM API, trimmed to campus features. Stop positions and the pond were checked against NC OneMap orthoimagery (public); no imagery is stored here. Stop names other than the stadium are placeholders until the teacher names them.

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipyard Map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ow">
+<header>
+  <h1>Shipyard Map</h1>
+  <p>Walk the campus. Each stop holds ideas the crew could build.</p>
+  <a class="btn" href="https://github.com/riverside-pirates/shipyard/issues/new?template=improvement-idea.yml">Submit an idea</a>
+  <a href="index.html">List view</a>
+</header>
+<main>
+  <div id="wrap">
+    <div id="world">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <div id="hud" aria-hidden="true"></div>
+    </div>
+    <p id="hint">Tap a stop, or click the map and use the arrow keys.</p>
+  </div>
+  <section id="panel" aria-labelledby="where">
+    <h2 id="where">Loading map…</h2>
+    <p id="blurb"></p>
+    <ul id="list"></ul>
+    <p id="status" class="sr" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer><p id="credit"></p><p>Ideas are public GitHub issues. Don't put names or contact info in one.</p></footer>
+<script src="overworld.js"></script>
+</body>
+</html>

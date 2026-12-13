@@ -1,4 +1,4 @@
-"""Validate site/ideas.json shape and that site/index.html only uses relative paths that exist."""
+"""Validate site/ideas.json shape and that every page in site/ only uses relative paths that exist."""
 import json, re, sys
 from pathlib import Path
 
@@ -32,7 +32,7 @@ def check_links(html):
 
 
 if __name__ == "__main__":
-    errs = check_links((SITE / "index.html").read_text())
+    errs = [e for page in sorted(SITE.glob("*.html")) for e in check_links(page.read_text())]
     try:
         errs += check_feed(json.loads((SITE / "ideas.json").read_text()))
     except (OSError, ValueError) as e:
