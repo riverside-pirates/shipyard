@@ -43,6 +43,23 @@ class T(unittest.TestCase):
         del f["ideas"][0]["url"]
         self.assertTrue(validate.check_feed(f))
 
+    def test_review_step(self):
+        mk = lambda n, labels: {"number": n, "title": f"Idea: {n}", "html_url": f"https://github.com/o/r/issues/{n}", "state": "open",
+                                "labels": [{"name": l} for l in labels], "body": "### What to improve\n\nMy name is Sam Student"}
+        f = feed.build([mk(1, ["idea"]), mk(2, ["idea", "easy"]), mk(3, ["idea", "available"])], LABELS)
+        self.assertEqual([i["number"] for i in f["ideas"]], [2])          # only the one with a difficulty label
+        self.assertEqual((f["pending_review"], f["source_issue_count"]), (2, 3))
+        f["repo"] = "o/r"
+        self.assertEqual(validate.check_feed(f), [])
+        f["ideas"][0]["difficulty"] = None
+        self.assertTrue(any("without review" in e for e in validate.check_feed(f)))
+        f["ideas"][0].update(difficulty="easy", user={"login": "x"})
+        self.assertTrue(any("identity" in e for e in validate.check_feed(f)))
+
+    def test_italic_line_in_form_answer(self):
+        p = feed.parse_body("### What to improve\n\nfirst line\n_really_\nlast line\n\n### Why it matters\n\n_No response_")
+        self.assertEqual(p, {"idea": "first line\n_really_\nlast line"})
+
     def test_links(self):
         self.assertTrue(validate.check_links('<a href="/abs.css">'))
         self.assertEqual(validate.check_links('<a href="#x"><a href="https://github.com/x">'), [])

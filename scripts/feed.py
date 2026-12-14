@@ -1,4 +1,4 @@
-"""Build site/ideas.json from open GitHub issues labelled `idea`.
+"""Build site/ideas.json from open GitHub issues labelled `idea` that also carry a difficulty label.
 
 Stdlib only. Run: python scripts/feed.py   (set GITHUB_TOKEN to avoid low rate limits)
 Fails closed: on any fetch error it exits non-zero WITHOUT writing, so a good feed is never replaced.
@@ -34,15 +34,15 @@ def parse_body(body):
     out = {}
     try:
         lines = (body or "").replace("\r\n", "\n").split("\n")
-        pairs, key = [], None
+        pairs, key, bullets = [], None, False
         for line in lines:
             h = re.match(r"^###\s+(.+?)\s*$", line)                      # issue-form section
             b = re.match(r"^\s*[-*]\s+\*\*(.+?):\*\*\s*(.*)$", line)     # - **Key:** value
             if h:
-                key = h.group(1); pairs.append([key, ""])
+                key = h.group(1); pairs.append([key, ""]); bullets = False
             elif b:
-                key = b.group(1); pairs.append([key, b.group(2)])
-            elif line.startswith("_") and line.rstrip().endswith("_"):   # italic footer ends the fields
+                key = b.group(1); pairs.append([key, b.group(2)]); bullets = True
+            elif bullets and line.startswith("_") and line.rstrip().endswith("_"):   # italic footer ends a bullet list
                 key = None
             elif key and pairs:
                 pairs[-1][1] += "\n" + line
@@ -107,12 +107,16 @@ def build(issues, labels):
     difficulty = [l["name"] for l in labels["difficulty"]]
     status = [l["name"] for l in labels["status"]]
     ideas = sorted((to_idea(i, difficulty, status) for i in issues), key=lambda x: x["number"])
+    # Review step: the form adds `idea` by itself, so an idea is published only once someone with
+    # triage rights has also given it a difficulty label. Unreviewed ideas are counted, never shown.
+    shown = [i for i in ideas if i["difficulty"]]
     return {
         "repo": REPO,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_issue_count": len(issues),
+        "pending_review": len(ideas) - len(shown),
         "filters": {"difficulty": difficulty, "status": status},
-        "ideas": ideas,
+        "ideas": shown,
     }
 
 
