@@ -53,7 +53,8 @@ async function main() {
   }
   options($("status"), feed.filters.status, ["none"]);
   options($("difficulty"), feed.filters.difficulty);
-  $("meta").textContent = `Updated ${feed.generated_at} from ${feed.source_issue_count} open idea issue(s).`;
+  const waiting = feed.pending_review ? ` ${feed.pending_review} new idea${feed.pending_review === 1 ? " is" : "s are"} waiting for review.` : "";
+  $("meta").textContent = `Updated ${feed.generated_at}.${waiting}`;
   ["q", "status", "difficulty"].forEach((id) => $(id).addEventListener("input", render));
   render();
 }

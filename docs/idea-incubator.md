@@ -20,7 +20,9 @@ Use the **Submit an idea** button, or New issue > Improvement Idea. The form add
 ## Privacy and moderation
 - Issues are public. Never put names, emails or GitHub handles in an idea.
 - The feed never contains authors, assignees, comments or node IDs. `Pitched by` lines are dropped, and `@mentions` and emails are stripped from text.
-- To hide an idea: remove the `idea` label or close the issue. It leaves the page on the next run (issue events trigger one).
+- Review step: the form adds `idea` by itself, so a new idea is **not** shown until someone with triage rights adds a difficulty label (`easy`, `medium`, `hard`, `legendary`). Read it first: check for names, contact info, or anything that shouldn't be on a school page. The page says how many ideas are waiting.
+- To hide an idea later: remove its difficulty label or its `idea` label, or close the issue. It leaves the page on the next run (issue events trigger one).
+- Only bullets and form sections the parser knows are shown (problem, idea, next steps). Anything else in an issue body, such as a "Caution" bullet, stays on GitHub only.
 
 ## Labels and filters
 Difficulty and status filters come from `labels.json` (`difficulty` and `status` lists), passed through the feed. Edit `labels.json`, then make the same change on GitHub. An idea with no status label shows as "not a bounty yet". The `idea` label name is `IDEA_LABEL` in `scripts/feed.py`.
@@ -42,4 +44,5 @@ One-time, by a repo admin: Settings > Pages > Source: **GitHub Actions**. After 
 - GitHub API down or rate-limited: the generator retries, then fails the run without writing. The previously deployed site stays up. Re-run from Actions > Idea Incubator > Run workflow, or wait for the next scheduled run.
 - Feed missing or invalid in the browser: the page shows an error and a link to the issues on GitHub.
 - A malformed issue body: that issue still appears with title, labels and state; unreadable fields are left out.
-- The footer shows when the feed was generated and how many issues it came from.
+- The footer shows when the feed was generated.
+- GitHub pauses scheduled workflows after 60 days with no repo activity. Issue events and manual runs still work; re-enable the schedule from the Actions tab.

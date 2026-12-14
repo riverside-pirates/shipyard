@@ -3,11 +3,12 @@ import json, re, sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
+BANNED = {"assignees", "assignee", "user", "author", "comments", "node_id", "login"}   # identity must never reach the feed
 
 
 def check_feed(feed):
     errs = []
-    for k in ("repo", "generated_at", "source_issue_count", "filters", "ideas"):
+    for k in ("repo", "generated_at", "source_issue_count", "pending_review", "filters", "ideas"):
         if k not in feed:
             errs.append(f"missing {k}")
     for i in feed.get("ideas", []):
@@ -16,6 +17,10 @@ def check_feed(feed):
                 errs.append(f"idea {i.get('number')}: missing {k}")
         if not str(i.get("url", "")).startswith(f"https://github.com/{feed.get('repo')}/issues/"):
             errs.append(f"idea {i.get('number')}: bad url")
+        if BANNED & set(i):
+            errs.append(f"idea {i.get('number')}: identity field present")
+        if not i.get("difficulty"):
+            errs.append(f"idea {i.get('number')}: published without review (no difficulty label)")
     return errs
 
 
