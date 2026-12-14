@@ -26,4 +26,6 @@ The build stops with a message if a link names a missing stop, a stop is off the
 
 ## Sources
 
-Map data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright): a small extract from the OSM API, trimmed to campus features. Stops and the pond were placed by eye from NC OneMap orthoimagery (public); no imagery is stored here. Stop names other than the stadium are placeholders until the teacher names them.
+- Map data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright): a small extract from the OSM API, trimmed to campus features.
+- Outdoor stops and the pond were placed by eye from NC OneMap orthoimagery (public). No imagery is stored here.
+- Indoor stops follow a 2012 DPS floor plan (https://ncsodurhamregional.weebly.com/uploads/8/5/7/3/8573288/riverside-map-2_orig.jpg), turned so its right edge is north. It labels the lower halls F to I; the teacher says they are E to H today, so the pairing of lower letters with upper ones (E under A, and so on) is inferred and needs confirming. Not stored here.
