@@ -29,27 +29,43 @@ def clean(text):
     return text[:MAX_FIELD]
 
 
+HEAD = re.compile(r"^###\s+(.+?)\s*$")                                   # issue-form section
+BULLET = re.compile(r"^\s*[-*]\s+\*\*(.+?)(?::\*\*|\*\*\s*:)\s*(.*)$")       # - **Key:** value  (colon in or out of the bold)
+LIST = re.compile(r"^\s*[-*+]\s+")
+NEVER = re.compile(r"pitched\s+by", re.I)                                 # identity lines never ride along in another field
+
+
+def field_for(key):
+    k = key.lower().strip()
+    return KEYS.get(k) or next((f for p, f in KEYS.items() if k.startswith(p + " ")), None)
+
+
 def parse_body(body):
-    """Return {problem, idea, next} for whatever fields parse; never raises."""
+    """Return {problem, idea, next} for whatever fields parse; never raises.
+
+    A body is read in one format only. Form bodies ("### Field" sections): every heading starts a field and
+    everything else, bullets included, is answer text. Bullet bodies ("- **Key:** value"): every list item
+    starts a field or ends the one before it. Unknown fields are dropped whole, never merged into a known one.
+    """
     out = {}
     try:
         lines = (body or "").replace("\r\n", "\n").split("\n")
-        pairs, key, bullets = [], None, False
+        form = any(field_for(m.group(1)) for m in map(HEAD.match, lines) if m)
+        pairs, open_ = [], False
         for line in lines:
-            h = re.match(r"^###\s+(.+?)\s*$", line)                      # issue-form section
-            b = re.match(r"^\s*[-*]\s+\*\*(.+?):\*\*\s*(.*)$", line)     # - **Key:** value
-            if h:
-                key = h.group(1); pairs.append([key, ""]); bullets = False
+            h, b = HEAD.match(line), None if form else BULLET.match(line)
+            if h and form:
+                pairs.append([h.group(1), ""]); open_ = True
+            elif h:
+                open_ = False
             elif b:
-                key = b.group(1); pairs.append([key, b.group(2)]); bullets = True
-            elif bullets and line.startswith("_") and line.rstrip().endswith("_"):   # italic footer ends a bullet list
-                key = None
-            elif key and pairs:
+                pairs.append([b.group(1), b.group(2)]); open_ = True
+            elif NEVER.search(line) or (not form and (LIST.match(line) or (line.startswith("_") and line.rstrip().endswith("_")))):
+                open_ = False                 # an identity line, another list item, or the italic footer ends the field
+            elif open_:
                 pairs[-1][1] += "\n" + line
         for k, v in pairs:
-            k = k.lower().strip()
-            field = KEYS.get(k) or next((f for p, f in KEYS.items() if k.startswith(p + " ")), None)
-            v = clean(v)
+            field, v = field_for(k), clean(v)
             if field and v.lower() not in SKIP_VALUES:
                 out[field] = (out[field] + "\n\n" + v) if field in out else v
     except Exception:  # malformed body: keep title/labels, omit fields

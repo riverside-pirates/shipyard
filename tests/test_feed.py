@@ -55,10 +55,30 @@ class T(unittest.TestCase):
         self.assertTrue(any("without review" in e for e in validate.check_feed(f)))
         f["ideas"][0].update(difficulty="easy", user={"login": "x"})
         self.assertTrue(any("identity" in e for e in validate.check_feed(f)))
+        f["filters"] = {}
+        self.assertTrue(any("filters.status" in e for e in validate.check_feed(f)))
 
     def test_italic_line_in_form_answer(self):
         p = feed.parse_body("### What to improve\n\nfirst line\n_really_\nlast line\n\n### Why it matters\n\n_No response_")
         self.assertEqual(p, {"idea": "first line\n_really_\nlast line"})
+
+    def test_bullets_inside_a_form_answer_stay_text(self):
+        p = feed.parse_body("### Proposed approach\n\nPlan:\n- **Step 1:** build the page\n- **Problem:** not a field here\n\n### What to improve\n\nsearch")
+        self.assertEqual(p, {"next": "Plan:\n- **Step 1:** build the page\n- **Problem:** not a field here", "idea": "search"})
+
+    def test_unknown_form_section_is_dropped_whole(self):
+        p = feed.parse_body("### What to improve\n\nsearch\n\n### Your name\n\nSam Student")
+        self.assertEqual(p, {"idea": "search"})
+
+    def test_pitched_by_never_leaks(self):
+        for body in ("- **Problem:** slow\n- **Pitched by**: Sam Student\n- **Idea:** packs",          # colon outside the bold
+                     "- **Problem:** slow\n- Pitched by Sam Student\n- **Idea:** packs",               # plain list item
+                     "- **Problem:** slow\nPitched by: Sam Student\n- **Idea:** packs",                # bare line
+                     "- **Problem:** slow\n- **Pitched by:**\n  Sam Student\n- **Idea:** packs",       # name on the next line
+                     "### Why it matters\n\nslow\npitched by Sam Student\n\n### What to improve\n\npacks"):
+            p = feed.parse_body(body)
+            self.assertNotIn("Sam", str(p), body)
+            self.assertEqual((p["problem"], p["idea"]), ("slow", "packs"), body)
 
     def test_links(self):
         self.assertTrue(validate.check_links('<a href="/abs.css">'))
