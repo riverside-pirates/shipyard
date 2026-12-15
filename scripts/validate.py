@@ -11,6 +11,9 @@ def check_feed(feed):
     for k in ("repo", "generated_at", "source_issue_count", "pending_review", "filters", "ideas"):
         if k not in feed:
             errs.append(f"missing {k}")
+    for k in ("status", "difficulty"):
+        if not isinstance((feed.get("filters") or {}).get(k), list):
+            errs.append(f"filters.{k} is not a list")
     for i in feed.get("ideas", []):
         for k in ("number", "title", "url", "state", "labels"):
             if k not in i:

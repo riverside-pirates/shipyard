@@ -30,7 +30,7 @@ function render() {
     (!df || i.difficulty === df) &&
     (!q || [i.title, i.problem, i.idea, i.next].join(" ").toLowerCase().includes(q)));
   $("list").replaceChildren(...hits.map(card));
-  $("msg").textContent = !feed.ideas.length ? "No ideas yet. Be the first to submit one!"
+  $("msg").textContent = !feed.ideas.length ? (feed.pending_review ? "New ideas are waiting for review. Check back soon." : "No ideas yet. Be the first to submit one!")
     : !hits.length ? "No ideas match. Try clearing a filter." : `${hits.length} idea${hits.length === 1 ? "" : "s"}`;
 }
 
@@ -43,7 +43,7 @@ async function main() {
     const r = await fetch("ideas.json", { cache: "no-cache" }); // relative: works under /shipyard/
     if (!r.ok) throw new Error(r.status);
     feed = await r.json();
-    if (!Array.isArray(feed.ideas) || !feed.filters) throw new Error("bad shape");
+    if (!Array.isArray(feed.ideas) || !feed.filters || !Array.isArray(feed.filters.status) || !Array.isArray(feed.filters.difficulty)) throw new Error("bad shape");
   } catch {
     $("msg").textContent = "Couldn't load ideas right now. Try again later, or browse them on GitHub.";
     const a = el("a", "Open ideas on GitHub");

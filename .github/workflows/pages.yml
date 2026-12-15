@@ -15,8 +15,10 @@ on:
 permissions:
   contents: read
 
+# Deploying runs queue in one group; the newest pending one wins and builds a fresh feed when it starts.
+# PR runs get their own group so they can never cancel a pending deploy (such as one that pulls an idea).
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 jobs:
@@ -36,7 +38,7 @@ jobs:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request'   # PRs only test + dry-run; no deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'   # PRs and other branches only test + dry-run
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
