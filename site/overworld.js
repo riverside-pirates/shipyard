@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => Object.assign(document.createElement(tag), text != null && { textContent: text }, cls && { className: cls });
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const COLOR = { f: "#1f6e3d", ".": "#74cf50", p: "#b9b3a3", r: "#a39c8b", w: "#ecdfb6", g: "#58ba44", c: "#3f8fbf", t: "#cf6a40", s: "#c9c9d6", B: "#f3f0e6", W: "#3d8fe0" };
+const COLOR = { f: "#1f6e3d", ".": "#74cf50", p: "#b9b3a3", r: "#a39c8b", w: "#ecdfb6", g: "#58ba44", c: "#3f8fbf", t: "#cf6a40", s: "#c9c9d6", B: "#f3f0e6", T: "#d8d1bd", W: "#3d8fe0" };
 const PIRATE = ["..kkkkk..", ".kkkwkkk.", "kkkkkkkkk", "..sssss..", "..kksks..", "..sssss..", ".rrwrwrr.", ".rrrrrrr.", "..bb.bb..", "..kk.kk.."];
 const INK = { k: "#1b1b22", w: "#ffffff", s: "#f2c79a", r: "#d63a2f", b: "#2c4fa3" };
 
@@ -47,9 +47,9 @@ function drawLand() {
     if (ch === "W") edge(x, y, X, Y, (n) => n !== "W", "#1f5fa8");
   });
   each((x, y, ch, X, Y) => {                                                           // buildings stand up a little
-    if (ch !== "B") return;
-    edge(x, y, X, Y, (n) => n !== "B", "#6b4a3c");
-    if (at(x, y + 1) !== "B") { px(X, Y + P, P, 2, "#b9503a"); px(X, Y + P + 2, P, 1, "rgba(0,0,0,.25)"); }
+    if (ch !== "B" && ch !== "T") return;                                               // T: trailers, lower and plainer
+    edge(x, y, X, Y, (n) => n !== ch, ch === "B" ? "#6b4a3c" : "#5d574a");
+    if (at(x, y + 1) !== ch) { px(X, Y + P, P, ch === "B" ? 2 : 1, ch === "B" ? "#b9503a" : "#8d8676"); px(X, Y + P + (ch === "B" ? 2 : 1), P, 1, "rgba(0,0,0,.25)"); }
   });
   for (const pass of [0, 1])                                                           // the trails between stops
     for (const l of m.links) l.path.forEach(([x, y], i) => {
@@ -189,7 +189,8 @@ async function main() {
       $("hint").textContent = `tile [${x}, ${y}] terrain "${m.rows[y][x]}"`;
     }
   });
-  $("credit").textContent = m.credit + (feedOk ? `. Ideas updated ${feed.value.generated_at}.` : ".");
+  const waiting = feedOk && feed.value.pending_review ? ` ${feed.value.pending_review} new idea${feed.value.pending_review === 1 ? " is" : "s are"} waiting for review.` : "";
+  $("credit").textContent = m.credit + (feedOk ? `. Ideas updated ${feed.value.generated_at}.` : ".") + waiting;
   addEventListener("resize", fit);
   fit(); show();
 }

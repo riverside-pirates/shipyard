@@ -14,9 +14,10 @@ TILE, MARGIN = 5.0, 25                       # metres per tile; metres of woods 
 LAT0, LON0 = 36.0622, -78.9433
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 110574
 SCHOOL = 29558964                            # OSM way: the school grounds
-MIN_BUILDING_M2 = 200                        # skips sheds and dugouts
+MIN_BUILDING_M2 = 200                        # smaller footprints are trailers and huts
+MIN_TRAILER_M2 = 60                          # below this: sheds and dugouts, not drawn
 # What a path pays to enter a tile, so routes follow roads and walkways and avoid roofs and woods.
-COST = {"r": 1, "w": 1, "p": 1, ".": 3, "g": 5, "c": 5, "t": 5, "s": 8, "B": 15, "f": 25, "W": 40}
+COST = {"r": 1, "w": 1, "p": 1, ".": 3, "g": 5, "c": 5, "t": 5, "s": 8, "B": 15, "T": 15, "f": 25, "W": 40}
 TURN = 2                                     # keeps paths in straight runs instead of staircases
 
 osm = json.loads((ROOT / "map/osm-rhs.json").read_text())["elements"]
@@ -66,7 +67,7 @@ def line(poly, ch, keep="", campus_only=True):
 
 
 def box(poly, ch):
-    """Tennis courts are narrower than three tiles and rasterize ragged, so paint their bounding box instead."""
+    """Tennis courts and trailers are narrower than three tiles and rasterize ragged, so paint their bounding box."""
     xs, ys = [p[0] for p in poly], [p[1] for p in poly]
     for i in range(round((min(xs) - x0) / TILE), round((max(xs) - x0) / TILE)):
         for j in range(H - round((max(ys) - y0) / TILE), H - round((min(ys) - y0) / TILE)):
@@ -93,8 +94,9 @@ for w in closed:
     if tags(w).get("leisure") == "bleachers": fill(pts(w), "s")
 for w in closed:
     p = pts(w)
-    if "building" in tags(w) and area(p) >= MIN_BUILDING_M2 and inside(school, sum(a for a, _ in p) / len(p), sum(b for _, b in p) / len(p)):
-        fill(p, "B")
+    if "building" in tags(w) and inside(school, sum(a for a, _ in p) / len(p), sum(b for _, b in p) / len(p)):
+        if area(p) >= MIN_BUILDING_M2: fill(p, "B")
+        elif area(p) >= MIN_TRAILER_M2: box(p, "T")
 
 design = json.loads((ROOT / "map/levels.json").read_text())
 for cx, cy, rx, ry in design.get("water", []):          # features OSM lacks, as tile ellipses

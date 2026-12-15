@@ -4,6 +4,7 @@
     {"id": "gate",       "name": "Front Gate",          "at": [44, 137]},
     {"id": "southlot",   "name": "South Lot",           "at": [60, 100]},
     {"id": "circle",     "name": "Front Circle",        "at": [48, 72], "label": "meta"},
+    {"id": "office",     "name": "Main Office",         "at": [41, 63]},
     {"id": "auditorium", "name": "Auditorium",          "at": [42, 55]},
     {"id": "media",      "name": "Media Center",        "at": [32, 54], "label": "docs"},
     {"id": "gym",        "name": "Gymnasium",           "at": [31, 65]},
@@ -13,6 +14,8 @@
     {"id": "dhall",      "name": "D & H Halls",         "at": [29, 37]},
     {"id": "cafeteria",  "name": "Cafeteria",           "at": [42, 29]},
     {"id": "thall",      "name": "T Hall",              "at": [24, 29], "label": "feature"},
+    {"id": "wtrailers",  "name": "West Trailers",       "at": [24, 53]},
+    {"id": "etrailers",  "name": "East Trailers",       "at": [50, 42]},
     {"id": "tennis",     "name": "Tennis Courts",       "at": [14, 45]},
     {"id": "field",      "name": "North Field",         "at": [35, 14]},
     {"id": "pond",       "name": "The Pond",            "at": [20, 8],  "label": "bug"},
@@ -22,10 +25,10 @@
     {"id": "softball",   "name": "Softball Field",      "at": [35, 122]}
   ],
   "links": [
-    ["gate", "southlot"], ["southlot", "circle"], ["circle", "auditorium"], ["circle", "gym"],
+    ["gate", "southlot"], ["southlot", "circle"], ["circle", "office"], ["office", "auditorium"], ["circle", "gym"],
     ["auditorium", "media"], ["media", "gym"], ["auditorium", "ahall"], ["media", "bhall"],
     ["ahall", "bhall"], ["ahall", "chall"], ["bhall", "dhall"], ["chall", "dhall"],
-    ["chall", "cafeteria"], ["dhall", "thall"], ["cafeteria", "thall"], ["bhall", "tennis"],
+    ["chall", "cafeteria"], ["dhall", "thall"], ["cafeteria", "thall"], ["bhall", "wtrailers"], ["wtrailers", "tennis"], ["ahall", "etrailers"],
     ["cafeteria", "field"], ["field", "pond"], ["circle", "painted"], ["painted", "stadium"],
     ["southlot", "baseball"], ["baseball", "softball"], ["softball", "gate"]
   ],
