@@ -40,7 +40,8 @@ def check_links(html):
 
 
 if __name__ == "__main__":
-    errs = [e for page in sorted(SITE.glob("*.html")) for e in check_links(page.read_text())]
+    errs = [] if (SITE / "index.html").exists() else ["site/index.html is missing"]
+    errs += [e for page in sorted(SITE.glob("*.html")) for e in check_links(page.read_text())]
     try:
         errs += check_feed(json.loads((SITE / "ideas.json").read_text()))
     except (OSError, ValueError) as e:

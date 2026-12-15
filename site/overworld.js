@@ -12,7 +12,7 @@ const COLOR = { f: "#1f6e3d", ".": "#74cf50", p: "#b9b3a3", r: "#a39c8b", w: "#e
 const PIRATE = ["..kkkkk..", ".kkkwkkk.", "kkkkkkkkk", "..sssss..", "..kksks..", "..sssss..", ".rrwrwrr.", ".rrrrrrr.", "..bb.bb..", "..kk.kk.."];
 const INK = { k: "#1b1b22", w: "#ffffff", s: "#f2c79a", r: "#d63a2f", b: "#2c4fa3" };
 
-let m, ideas = [], feedOk = true, cur, pos, moving = false, queued = null;
+let m, ideas = [], feedOk = true, cur, pos, moving = false, queued = null, walkingTo = null;
 const land = document.createElement("canvas"), frame = document.createElement("canvas");
 const view = $("map"), buttons = {};
 
@@ -59,8 +59,8 @@ function drawLand() {
 }
 
 const has = (i, label) => Array.isArray(i.labels) && i.labels.includes(label);
-const here = (n) => n.label ? ideas.filter((i) => has(i, n.label))
-  : n.id === m.start ? ideas.filter((i) => !m.nodes.some((o) => o.label && has(i, o.label))) : [];
+const here = (n) => ideas.filter((i) => (n.label && has(i, n.label))
+  || (n.id === m.start && !m.nodes.some((o) => o.label && has(i, o.label))));           // unmatched ideas land at start
 
 function draw() {
   const g = frame.getContext("2d");
@@ -86,7 +86,9 @@ function draw() {
 
 function fit() {                                                                       // the whole map fits the window, so the start is on screen
   const dpr = devicePixelRatio || 1, ratio = land.width / land.height;
-  const wide = Math.min($("wrap").parentElement.clientWidth - 40, 660), tall = (innerHeight - $("wrap").offsetTop - 44) * ratio;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const beside = matchMedia("(max-width: 48rem)").matches ? 0 : 17.25 * rem;           // panel column (16rem) + gap, as in style.css
+  const wide = Math.min($("wrap").parentElement.clientWidth - 40 - beside, 660), tall = (innerHeight - $("wrap").offsetTop - 44) * ratio;
   const css = Math.min(wide, Math.max(tall, 260));
   const s = Math.max(1, Math.round(css * dpr / land.width));                           // nearest whole scale; CSS does the last few percent
   view.width = land.width * s; view.height = land.height * s;
@@ -133,12 +135,12 @@ function go(target) {                                                           
   let tiles = [];
   for (let u = target; via[u]; u = via[u].from) tiles = [...via[u].path, ...tiles.slice(1)];
   const arrive = () => {
-    moving = false; cur = target; pos = tiles[tiles.length - 1]; draw(); show();
+    moving = false; walkingTo = null; cur = target; pos = tiles[tiles.length - 1]; draw(); show();
     if ($("world").contains(document.activeElement)) buttons[cur].focus();
     if (queued) { const next = queued; queued = null; go(next); }
   };
   if (still) return arrive();
-  moving = true;
+  moving = true; walkingTo = target;
   const t0 = performance.now(), last = tiles.length - 1;
   const tick = (now) => {
     const f = Math.min(last, Math.max(0, now - t0) / 1000 * SPEED),   // a frame's timestamp can precede t0
@@ -151,9 +153,10 @@ function go(target) {                                                           
 }
 
 function step(dx, dy) {                                                                // arrow key: the linked stop most in that direction
-  const n = m.nodes.find((o) => o.id === cur);
+  const from = queued || walkingTo || cur;                                             // mid-walk: aim from where the pirate will be
+  const n = m.nodes.find((o) => o.id === from);
   let best = null, score = 0.3;
-  for (const h of hops(cur)) {
+  for (const h of hops(from)) {
     const o = m.nodes.find((q) => q.id === h.to), d = Math.hypot(o.x - n.x, o.y - n.y);
     const s = ((o.x - n.x) * dx + (o.y - n.y) * dy) / d;
     if (s > score) { score = s; best = o.id; }
@@ -184,7 +187,7 @@ async function main() {
     b.addEventListener("click", () => go(n.id));
     $("world").append(b);
   }
-  $("world").addEventListener("keydown", (e) => { const k = KEYS[e.key]; if (k) { e.preventDefault(); step(...k); } });
+  $("world").addEventListener("keydown", (e) => { const k = !(e.ctrlKey || e.metaKey || e.altKey) && KEYS[e.key]; if (k) { e.preventDefault(); step(...k); } });
   view.addEventListener("click", (e) => {
     buttons[cur].focus();
     if (location.search.includes("edit")) {                                            // ?edit: read tile coordinates for map/levels.json
