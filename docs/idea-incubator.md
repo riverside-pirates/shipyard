@@ -18,6 +18,7 @@ Use the **Submit an idea** button, or New issue > Improvement Idea. The form add
 - Issues are public. Never put names, emails or GitHub handles in an idea.
 - The feed never contains authors, assignees, comments or node IDs. `Pitched by` lines are dropped, and `@mentions` and emails are stripped from text.
 - Review step: the form adds `idea` by itself, so a new idea is **not** shown until someone with triage rights adds a difficulty label (`easy`, `medium`, `hard`, `legendary`). Read it first: check for names, contact info, or anything that shouldn't be on a school page. The page says how many ideas are waiting.
+- Limit: approval sticks to the issue, not to its text. The author can still edit an approved idea, and the page picks up the new text on the next run. If something looks off, open the issue's "edited" menu to see what changed, and remove the difficulty label to pull it.
 - To hide an idea later: remove its difficulty label or its `idea` label, or close the issue. It leaves the page on the next run (issue events trigger one).
 - Only bullets and form sections the parser knows are shown (problem, idea, next steps). Anything else in an issue body, such as a "Caution" bullet, stays on GitHub only.
 
