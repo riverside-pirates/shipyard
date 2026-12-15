@@ -58,8 +58,9 @@ function drawLand() {
     });
 }
 
-const here = (n) => n.label ? ideas.filter((i) => i.labels.includes(n.label))
-  : n.id === m.start ? ideas.filter((i) => !m.nodes.some((o) => o.label && i.labels.includes(o.label))) : [];
+const has = (i, label) => Array.isArray(i.labels) && i.labels.includes(label);
+const here = (n) => n.label ? ideas.filter((i) => has(i, n.label))
+  : n.id === m.start ? ideas.filter((i) => !m.nodes.some((o) => o.label && has(i, o.label))) : [];
 
 function draw() {
   const g = frame.getContext("2d");
