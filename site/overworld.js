@@ -12,7 +12,7 @@ const COLOR = { f: "#1f6e3d", ".": "#74cf50", p: "#b9b3a3", r: "#a39c8b", w: "#e
 const PIRATE = ["..kkkkk..", ".kkkwkkk.", "kkkkkkkkk", "..sssss..", "..kksks..", "..sssss..", ".rrwrwrr.", ".rrrrrrr.", "..bb.bb..", "..kk.kk.."];
 const INK = { k: "#1b1b22", w: "#ffffff", s: "#f2c79a", r: "#d63a2f", b: "#2c4fa3" };
 
-let m, ideas = [], feedOk = true, cur, pos, moving = false;
+let m, ideas = [], feedOk = true, cur, pos, moving = false, queued = null;
 const land = document.createElement("canvas"), frame = document.createElement("canvas");
 const view = $("map"), buttons = {};
 
@@ -122,7 +122,8 @@ function show() {
 const hops = (id) => m.links.filter((l) => l.a === id || l.b === id).map((l) => ({ to: l.a === id ? l.b : l.a, path: l.a === id ? l.path : [...l.path].reverse() }));
 
 function go(target) {                                                                  // walk the trails to any stop
-  if (moving || target === cur) return;
+  if (moving) { queued = target; return; }                                             // tapped mid-walk: go there next
+  if (target === cur) return;
   const via = { [cur]: null }, queue = [cur];
   while (queue.length && !(target in via)) {
     const u = queue.shift();
@@ -133,6 +134,7 @@ function go(target) {                                                           
   const arrive = () => {
     moving = false; cur = target; pos = tiles[tiles.length - 1]; draw(); show();
     if ($("world").contains(document.activeElement)) buttons[cur].focus();
+    if (queued) { const next = queued; queued = null; go(next); }
   };
   if (still) return arrive();
   moving = true;
