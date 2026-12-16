@@ -1,0 +1,53 @@
+name: Idea Incubator
+
+on:
+  issues:
+    types: [opened, edited, deleted, closed, reopened, labeled, unlabeled, transferred]
+  schedule:
+    - cron: "17 9 * * 1-5"   # weekday safety net if an issue event is missed
+  push:
+    branches: [main]
+    paths: [site/**, scripts/**, labels.json, .github/workflows/pages.yml]
+  pull_request:
+    paths: [site/**, scripts/**, tests/**, labels.json, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploying runs queue in one group; the newest pending one wins and builds a fresh feed when it starts.
+# PR runs get their own group so they can never cancel a pending deploy (such as one that pulls an idea).
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python -I -m unittest discover -s tests
+      - name: Generate feed from live issues
+        run: python scripts/feed.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # read-only; only used inside Actions
+      - run: python scripts/validate.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'   # PRs and other branches only test + dry-run
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

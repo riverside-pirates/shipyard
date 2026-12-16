@@ -32,6 +32,12 @@ Bounties are GitHub Issues that describe a piece of work that needs to be done. 
 
 To claim a bounty, comment on the issue saying you'd like to work on it. Mr. Byers or a reviewer will assign it to you. One bounty per person at a time -- finish what you start before grabbing the next one.
 
+## Got an Idea?
+
+Browse the crew's ideas at **[riverside-pirates.github.io/shipyard](https://riverside-pirates.github.io/shipyard/)** and pitch your own with the **Submit an idea** button. A new idea shows up after Mr. Byers reviews it.
+
+How the site works: [docs/idea-incubator.md](docs/idea-incubator.md).
+
 ## Our Repos
 
 Shipyard coordinates work across these repositories:
