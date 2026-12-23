@@ -45,7 +45,7 @@ Shipyard coordinates work across these repositories:
 | Repo | What It Is |
 |------|-----------|
 | [`repac`](https://github.com/riverside-pirates/repac) | Our main application project. |
-| [`computer-science-essentials`](https://github.com/riverside-pirates/computer-science-essentials) | Coursework, exercises, and resources for CS Essentials. |
+| [`computer-science`](https://github.com/riverside-pirates/computer-science) | Student guides for Riverside CS courses. |
 | *More coming soon* | As we grow, new repos will appear here. |
 
 Each repo has its own setup instructions in its README. Shipyard just helps you find what to work on and tracks progress across all of them.

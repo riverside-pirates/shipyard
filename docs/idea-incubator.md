@@ -26,7 +26,7 @@ Use the **Submit an idea** button, or New issue > Improvement Idea. The form add
 - Only bullets and form sections the parser knows are shown (problem, idea, next steps). Anything else in an issue body, such as a "Caution" bullet, stays on GitHub only.
 
 ## Labels and filters
-Difficulty and status filters come from `labels.json` (`difficulty` and `status` lists), passed through the feed. Edit `labels.json`, then make the same change on GitHub. An idea with no status label shows as "not a bounty yet". The `idea` label name is `IDEA_LABEL` in `scripts/feed.py`.
+Difficulty and status filters come from `labels.json` (`difficulty` and `status` lists), passed through the feed. Edit `labels.json`, then make the same change on GitHub. An idea with no status label shows as "not a bounty yet". The `idea` label name is `IDEA_LABEL` in `scripts/feed.py`. The `kind` list records the `idea` and `bounty` labels so the file matches GitHub; the feed does not read it.
 
 ## Run locally
 ```

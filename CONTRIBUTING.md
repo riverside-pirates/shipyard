@@ -22,14 +22,14 @@ This guide walks you through the entire process of contributing code, from findi
 Bounties are GitHub Issues that describe work that needs to be done. You can find them in a few places:
 
 - **This repo (Shipyard):** Issues here are often about coordination, documentation, or cross-repo tasks.
-- **Project repos:** Check the Issues tab on [`repac`](https://github.com/riverside-pirates/repac) or [`computer-science-essentials`](https://github.com/riverside-pirates/computer-science-essentials) for project-specific work.
+- **Project repos:** Check the Issues tab on [`repac`](https://github.com/riverside-pirates/repac) or [`computer-science`](https://github.com/riverside-pirates/computer-science) for project-specific work.
 
 Look for issues with the `bounty` label. Other labels tell you more:
 
 | Label | Meaning |
 |-------|---------|
 | `bounty` | This is available work you can claim. |
-| `good first issue` | Great for beginners. Start here if this is your first contribution. |
+| `easy` | Great for beginners. Start here if this is your first contribution. |
 | `bug` | Something is broken and needs fixing. |
 | `feature` | New functionality to build. |
 | `docs` | Documentation improvements. |
@@ -183,10 +183,10 @@ Since our projects live in separate repos, here's how to contribute to each one 
 4. Do your work, open your PR in the `repac` repo.
 5. Reference the Shipyard issue if the bounty was tracked here (e.g., "See riverside-pirates/shipyard#5").
 
-### Contributing to `computer-science-essentials`
+### Contributing to `computer-science`
 
-1. Find a bounty labeled for `computer-science-essentials`.
-2. Clone or fork the [`computer-science-essentials`](https://github.com/riverside-pirates/computer-science-essentials) repo.
+1. Find a bounty labeled for `computer-science`.
+2. Clone or fork the [`computer-science`](https://github.com/riverside-pirates/computer-science) repo.
 3. Follow its README for setup.
 4. Do your work and open your PR in that repo.
 5. Reference the Shipyard issue if applicable.
