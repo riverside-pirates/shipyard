@@ -25,6 +25,16 @@ Use the **Submit an idea** button, or New issue > Improvement Idea. The form add
 - To hide an idea later: remove its difficulty label or its `idea` label, or close the issue. It leaves the page on the next run (issue events trigger one).
 - Only bullets and form sections the parser knows are shown (problem, idea, next steps). Anything else in an issue body, such as a "Caution" bullet, stays on GitHub only.
 
+## From idea to bounty
+For whoever has triage rights. Students pick their own job from the four in the README; nothing here is graded or counted.
+
+1. Open [ideas, most votes first](https://github.com/riverside-pirates/shipyard/issues?q=is%3Aissue+is%3Aopen+label%3Aidea+label%3Aeasy%2Cmedium%2Chard%2Clegendary+-label%3Abounty+sort%3Areactions-%2B1-desc).
+2. On the idea you pick, add `bounty` and `available`, and add acceptance criteria in a comment. It now shows under [open bounties](https://github.com/riverside-pirates/shipyard/issues?q=is%3Aissue+is%3Aopen+label%3Abounty+no%3Aassignee).
+3. When a student claims it in a comment, assign them and swap `available` for `claimed`.
+4. No pull request after five class days: check in with the student. If they hand it back, unassign them and swap `claimed` for `available`. No penalty.
+
+Keep a few `easy` bounties open, each small enough for one class period.
+
 ## Labels and filters
 Difficulty and status filters come from `labels.json` (`difficulty` and `status` lists), passed through the feed. Edit `labels.json`, then make the same change on GitHub. An idea with no status label shows as "not a bounty yet". The `idea` label name is `IDEA_LABEL` in `scripts/feed.py`. The `kind` list records the `idea` and `bounty` labels so the file matches GitHub; the feed does not read it.
 

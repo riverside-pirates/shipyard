@@ -22,6 +22,31 @@ All of our code lives in separate repos across the `riverside-pirates` GitHub or
 4. **Sea-Worthy** -- Your PR passes review and meets the checklist below.
 5. **Ship It** -- Your code gets merged. Nice work, pirate.
 
+## Pick Your Job
+
+Shipyard is not graded. Join in because something here interests you.
+
+There are four jobs. Try each one once, then stick with the ones you like.
+
+| Job | What you do | Start here |
+|-----|-------------|------------|
+| **Pitch** | Tell the crew about something confusing or missing. | [Submit an idea](https://github.com/riverside-pirates/shipyard/issues/new?template=improvement-idea.yml) |
+| **Fix** | Pick an open bounty and fix it. | [Open bounties](https://github.com/riverside-pirates/shipyard/issues?q=is%3Aissue+is%3Aopen+label%3Abounty+no%3Aassignee) |
+| **Review** | Read a crewmate's fix. Leave one thing you checked and one question. | [Fixes waiting for review](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+review%3Anone+-author%3A%40me+repo%3Ariverside-pirates%2Fshipyard+repo%3Ariverside-pirates%2Fcomputer-science) |
+| **Vote** | Open an idea and click 👍 if it matters to you. | [Ideas, most votes first](https://github.com/riverside-pirates/shipyard/issues?q=is%3Aissue+is%3Aopen+label%3Aidea+label%3Aeasy%2Cmedium%2Chard%2Clegendary+-label%3Abounty+sort%3Areactions-%2B1-desc) |
+
+Mr. Byers turns ideas into bounties. The ideas with the most 👍 go first.
+
+New to fixing? Start with [Your First Fix, in the Browser](CONTRIBUTING.md#your-first-fix-in-the-browser). New to reviewing? Read [Review Like an Engineer](skills/review-like-an-engineer.md).
+
+## Steady Pace
+
+- **Nothing here is due.** You never need to stay up late for Shipyard.
+- **One bounty at a time.** Finish it or hand it back before you take another.
+- **Small is good.** An `easy` bounty should fit in one class period. If yours is growing, say so on the issue and we'll split it.
+- **Nobody keeps score.** There are no points and no leaderboard.
+- **Handing back is fine.** If a claimed bounty has no pull request after five class days, Mr. Byers checks in with you, and it may go back on the board. No penalty. You can claim it again.
+
 ## What Are Bounties?
 
 Bounties are GitHub Issues that describe a piece of work that needs to be done. Each bounty includes:

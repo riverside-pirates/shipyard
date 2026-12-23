@@ -4,6 +4,7 @@ This guide walks you through the entire process of contributing code, from findi
 
 ## Table of Contents
 
+- [Your First Fix, in the Browser](#your-first-fix-in-the-browser)
 - [Find a Bounty](#find-a-bounty)
 - [Claim It](#claim-it)
 - [Set Up Your Workspace](#set-up-your-workspace)
@@ -16,6 +17,23 @@ This guide walks you through the entire process of contributing code, from findi
 - [Collaboration Expectations](#collaboration-expectations)
 
 ---
+
+## Your First Fix, in the Browser
+
+For a small fix to a guide or a doc, you don't need to clone anything.
+
+1. Open the file on GitHub.
+2. Click the pencil (**Edit this file**) at the top right of the file.
+3. GitHub says you need a fork. Click **Fork this repository**.
+4. Make your change.
+5. Click **Commit changes...**
+6. In the first box, say what you changed.
+7. Click **Propose changes**.
+8. Click **Create pull request**. Paste the link to the bounty in the description, then click **Create pull request** again.
+
+✅ Checkpoint: your pull request shows in the repo's **Pull requests** tab.
+
+Bigger change? The rest of this guide covers working on your laptop.
 
 ## Find a Bounty
 
