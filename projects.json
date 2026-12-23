@@ -9,9 +9,9 @@
       "activeBounties": []
     },
     {
-      "name": "computer-science-essentials",
-      "description": "CS Essentials course materials, assignments, and student projects.",
-      "repoUrl": "https://github.com/riverside-pirates/computer-science-essentials",
+      "name": "computer-science",
+      "description": "Student guides for Riverside CS courses.",
+      "repoUrl": "https://github.com/riverside-pirates/computer-science",
       "status": "active",
       "activeBounties": []
     }

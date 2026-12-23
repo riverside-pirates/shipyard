@@ -57,7 +57,7 @@ body:
       description: What project does this bounty belong to?
       options:
         - repac
-        - computer-science-essentials
+        - computer-science
         - shipyard
         - other
 

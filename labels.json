@@ -1,4 +1,16 @@
 {
+  "kind": [
+    {
+      "name": "idea",
+      "color": "C5DEF5",
+      "description": "A suggestion to chart before it becomes a bounty"
+    },
+    {
+      "name": "bounty",
+      "color": "5319E7",
+      "description": "Work up for grabs. Claim it in a comment"
+    }
+  ],
   "difficulty": [
     {
       "name": "easy",
