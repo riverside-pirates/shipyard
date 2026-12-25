@@ -35,6 +35,8 @@ For whoever has triage rights. Students pick their own job from the four in the 
 
 Keep a few `easy` bounties open, each small enough for one class period.
 
+A bounty filed straight from the Bounty form gets only `bounty` and `available`, so it stays off the site and the map. To show it there, add `idea`, a difficulty label, and `### Problem` and `### Start small` sections in plain text (the site does not render markdown).
+
 ## Labels and filters
 Difficulty and status filters come from `labels.json` (`difficulty` and `status` lists), passed through the feed. Edit `labels.json`, then make the same change on GitHub. An idea with no status label shows as "not a bounty yet". The `idea` label name is `IDEA_LABEL` in `scripts/feed.py`. The `kind` list records the `idea` and `bounty` labels so the file matches GitHub; the feed does not read it.
 
